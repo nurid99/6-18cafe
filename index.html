@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasty Drinks - Coffee Shop Menu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #F8F6F4;
+            /* Creamy Foam */
+            color: #3D2C27;
+            /* Rich Mocha */
+            transition: all 0.3s ease;
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar styling */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0.5rem;
+            background-color: #FFEBCD;
+            /* Blanched Almond */
+            color: #3D2C27;
+            /* Rich Mocha */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(61, 44, 39, 0.1);
+            overflow: hidden;
+            border-bottom: 2px solid #6F4E37;
+            /* Espresso Shot */
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-shrink: 0;
+            z-index: 1001;
+            margin-right: 2rem;
+            /* Added gap between logo and search */
+        }
+
+        .logo {
+            height: 50px;
+            width: 50px;
+            border-radius: 50%;
+            /* Circular logo */
+            padding: 0;
+            /* Remove padding */
+            object-fit: cover;
+            border: none;
+            /* Remove border */
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #3D2C27;
+            /* Rich Mocha */
+            white-space: nowrap;
+        }
+
+        /* Navigation wrapper with horizontal scroll */
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Navigation container with horizontal scroll */
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            flex-grow: 1;
+            margin: 0 1.5rem;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            /* Firefox */
+            -ms-overflow-style: none;
+            /* IE and Edge */
+        }
+
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .nav-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0.8rem;
+            padding: 0 1rem;
+            flex-shrink: 0;
+        }
+
+        .nav-links a {
+            color: #3D2C27;
+            /* Rich Mocha */
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.6rem 0.8rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            display: inline-block;
+            white-space: nowrap;
+            text-align: center;
+            flex-shrink: 0;
+            border: 1px solid transparent;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(111, 78, 55, 0.1);
+            /* Espresso Shot with opacity */
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(61, 44, 39, 0.1);
+            border-color: #6F4E37;
+            /* Espresso Shot */
+        }
+
+        .nav-links a.active {
+            background-color: #6F4E37;
+            /* Espresso Shot */
+            color: #FFEBCD;
+            /* Blanched Almond */
+            box-shadow: 0 4px 8px rgba(111, 78, 55, 0.3);
+            font-weight: 600;
+        }
+
+        /* Search bar */
+        .search-container {
+            position: relative;
+            margin: 0rem 4rem;
+            /* Increased from 1.5rem to 2.5rem */
+            flex-shrink: 0;
+            z-index: 1001;
+        }
+
+        .search-input {
+            padding: 0.6rem 1rem 0.6rem 2.5rem;
+            border: 1px solid #6F4E37;
+            /* Espresso Shot */
+            border-radius: 50px;
+            background-color: #F8F6F4;
+            /* Creamy Foam */
+            color: #3D2C27;
+            /* Rich Mocha */
+            font-size: 0.95rem;
+            width: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            width: 250px;
+            background-color: white;
+            box-shadow: 0 0 0 2px rgba(111, 78, 55, 0.2);
+        }
+
+        .search-input::placeholder {
+            color: rgba(61, 44, 39, 0.6);
+            /* Rich Mocha with opacity */
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6F4E37;
+            /* Espresso Shot */
+        }
+
+        /* Language switch */
+        .language-switch {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #6F4E37;
+            /* Espresso Shot */
+            color: #FFEBCD;
+            /* Blanched Almond */
+            padding: 0.6rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            white-space: nowrap;
+            z-index: 1001;
+            border: 1px solid transparent;
+        }
+
+        .language-switch:hover {
+            background-color: #3D2C27;
+            /* Rich Mocha */
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(61, 44, 39, 0.2);
+        }
+
+        .lang-text {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .lang-flag {
+            font-size: 1.3rem;
+        }
+
+        /* Content sections */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(61, 44, 39, 0.05);
+            scroll-margin-top: 100px;
+            border: 1px solid #FFEBCD;
+            /* Blanched Almond */
+            text-align: center;
+            /* Center all content in sections */
+        }
+
+        .section:last-child {
+            margin-bottom: 2rem;
+        }
+
+        .section h2 {
+            color: #3D2C27;
+            /* Rich Mocha */
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid #FFEBCD;
+            /* Blanched Almond */
+            font-size: 2rem;
+            text-align: center;
+            /* Center section titles */
+            position: relative;
+        }
+
+        /* Add decorative elements to centered titles */
+        .section h2::before,
+        .section h2::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 40px;
+            height: 2px;
+            background-color: #6F4E37;
+            /* Espresso Shot */
+            opacity: 0.5;
+        }
+
+        .section h2::before {
+            left: 20%;
+            transform: translateY(-50%);
+        }
+
+        .section h2::after {
+            right: 20%;
+            transform: translateY(-50%);
+        }
+
+        /* For RTL layout */
+        body[dir="rtl"] .section h2::before {
+            left: auto;
+            right: 20%;
+        }
+
+        body[dir="rtl"] .section h2::after {
+            right: auto;
+            left: 20%;
+        }
+
+        .section p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #3D2C27;
+            /* Rich Mocha */
+            margin-bottom: 1.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Menu items grid within sections */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Enhanced Card Styling */
+        .menu-card {
+            background: linear-gradient(145deg, #ffffff, #f5f0e8);
+            /* Subtle gradient */
+            border-radius: 16px;
+            padding: 1.8rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 6px 16px rgba(111, 78, 55, 0.08);
+            color: #3D2C27;
+            /* Rich Mocha text for contrast */
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        /* Card accent border based on category */
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #6F4E37, #D4C4A8);
+            border-radius: 16px 16px 0 0;
+        }
+
+        /* Category-specific accent colors */
+        .menu-card.cold-drinks::before {
+            background: linear-gradient(90deg, #68B7BB, #A8DDE0);
+        }
+
+        .menu-card.hot-drinks::before {
+            background: linear-gradient(90deg, #6F4E37, #B89A7C);
+        }
+
+        .menu-card.mojito::before {
+            background: linear-gradient(90deg, #8BC34A, #C5E1A5);
+        }
+
+        .menu-card.mix-mojito::before {
+            background: linear-gradient(90deg, #4CAF50, #A5D6A7);
+        }
+
+        .menu-card.other-drinks::before {
+            background: linear-gradient(90deg, #2196F3, #90CAF9);
+        }
+
+        .menu-card.additions::before {
+            background: linear-gradient(90deg, #FF9800, #FFCC80);
+        }
+
+        .menu-card.sweets::before {
+            background: linear-gradient(90deg, #E91E63, #F48FB1);
+        }
+
+        /* Card hover effects */
+        .menu-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(61, 44, 39, 0.15);
+            border-color: #6F4E37;
+        }
+
+        /* Card header */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.2rem;
+        }
+
+        .menu-card h3 {
+            color: #3D2C27;
+            /* Rich Mocha for titles */
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1.3;
+            flex-grow: 1;
+        }
+
+        /* Price styling - moved to bottom */
+        .price-container {
+            margin-top: 1.5rem;
+            padding-top: 1.2rem;
+            border-top: 1px dashed rgba(111, 78, 55, 0.2);
+            text-align: center;
+        }
+
+        .price-tag {
+            background-color: #6F4E37;
+            /* Espresso Shot */
+            color: #FFEBCD;
+            /* Blanched Almond */
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: inline-block;
+            box-shadow: 0 3px 6px rgba(111, 78, 55, 0.2);
+            white-space: nowrap;
+            min-width: 100px;
+        }
+
+        /* Category indicators - improved */
+        .category-indicator {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: #3D2C27;
+            /* Rich Mocha text */
+            background-color: rgba(255, 235, 205, 0.9);
+            /* Blanched Almond with transparency */
+            border: 1px solid;
+            backdrop-filter: blur(5px);
+            gap: 0.4rem;
+        }
+
+        /* Category indicator icons */
+        .category-indicator i {
+            font-size: 0.9rem;
+        }
+
+        /* Category-specific indicator colors */
+        .category-indicator.cold-drinks {
+            background-color: rgba(104, 183, 187, 0.15);
+            border-color: #68B7BB;
+            color: #2A5C5F;
+        }
+
+        .category-indicator.hot-drinks {
+            background-color: rgba(111, 78, 55, 0.15);
+            border-color: #6F4E37;
+            color: #3D2C27;
+        }
+
+        .category-indicator.mojito {
+            background-color: rgba(139, 195, 74, 0.15);
+            border-color: #8BC34A;
+            color: #4A6928;
+        }
+
+        .category-indicator.mix-mojito {
+            background-color: rgba(76, 175, 80, 0.15);
+            border-color: #4CAF50;
+            color: #2E7D32;
+        }
+
+        .category-indicator.other-drinks {
+            background-color: rgba(33, 150, 243, 0.15);
+            border-color: #2196F3;
+            color: #1565C0;
+        }
+
+        .category-indicator.additions {
+            background-color: rgba(255, 152, 0, 0.15);
+            border-color: #FF9800;
+            color: #EF6C00;
+        }
+
+        .category-indicator.sweets {
+            background-color: rgba(233, 30, 99, 0.15);
+            border-color: #E91E63;
+            color: #AD1457;
+        }
+
+        /* Card description */
+        .menu-card p {
+            color: rgba(61, 44, 39, 0.85);
+            /* Rich Mocha with slight transparency */
+            margin-bottom: 0;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        /* Card footer - removed since we have price container now */
+        .card-footer {
+            display: none;
+        }
+
+        /* RTL support for Arabic */
+        body[dir="rtl"] {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body[dir="rtl"] .logo-text {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body[dir="rtl"] .search-icon {
+            left: auto;
+            right: 0.9rem;
+        }
+
+        body[dir="rtl"] .search-input {
+            padding: 0.6rem 2.5rem 0.6rem 1rem;
+        }
+
+        body[dir="rtl"] .menu-card {
+            text-align: right;
+        }
+
+        body[dir="rtl"] .card-header {
+            flex-direction: row-reverse;
+        }
+
+        /* Nav scroll indicators */
+        .nav-scroll-indicator {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right, rgba(255, 235, 205, 0.9), transparent);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-scroll-indicator.left {
+            left: 0;
+            background: linear-gradient(to right, rgba(255, 235, 205, 0.9), transparent);
+        }
+
+        .nav-scroll-indicator.right {
+            right: 0;
+            background: linear-gradient(to left, rgba(255, 235, 205, 0.9), transparent);
+        }
+
+        .nav-scroll-indicator.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .nav-scroll-indicator i {
+            color: #6F4E37;
+            /* Espresso Shot */
+            font-size: 1.5rem;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+            background-color: rgba(255, 235, 205, 0.8);
+            /* Blanched Almond with opacity */
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #6F4E37;
+            /* Espresso Shot */
+        }
+
+        .nav-scroll-indicator:hover i {
+            background-color: #6F4E37;
+            /* Espresso Shot */
+            color: #FFEBCD;
+            /* Blanched Almond */
+        }
+
+        /* Responsive design */
+        @media (max-width: 1200px) {
+            .navbar {
+                padding: 0.5rem 0.5rem;
+            }
+
+            .logo-container {
+                margin-right: 1.5rem;
+                /* Adjust gap for medium screens */
+            }
+
+            .logo-text {
+                font-size: 1.6rem;
+            }
+
+            .logo {
+                height: 45px;
+                width: 45px;
+            }
+
+            .nav-links a {
+                font-size: 0.9rem;
+                padding: 0.5rem 0.7rem;
+            }
+
+            .search-input {
+                width: 180px;
+            }
+
+            .search-input:focus {
+                width: 220px;
+            }
+
+            .language-switch {
+                padding: 0.5rem 0.8rem;
+            }
+
+            .section h2::before {
+                left: 15%;
+            }
+
+            .section h2::after {
+                right: 15%;
+            }
+
+            body[dir="rtl"] .section h2::before {
+                right: 15%;
+            }
+
+            body[dir="rtl"] .section h2::after {
+                left: 15%;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 992px) {
+            .navbar {
+                padding: 0.5rem 0.5rem;
+            }
+
+            .logo-container {
+                margin-right: 1rem;
+                /* Adjust gap for smaller screens */
+            }
+
+            .logo-text {
+                font-size: 1.4rem;
+            }
+
+            .logo {
+                height: 40px;
+                width: 40px;
+            }
+
+            .nav-links {
+                gap: 0.6rem;
+            }
+
+            .nav-links a {
+                font-size: 0.85rem;
+                padding: 0.45rem 0.6rem;
+            }
+
+            .search-container {
+                margin-right: 1rem;
+            }
+
+            .search-input {
+                width: 150px;
+                font-size: 0.9rem;
+                padding: 0.5rem 1rem 0.5rem 2.2rem;
+            }
+
+            .search-input:focus {
+                width: 180px;
+            }
+
+            .language-switch {
+                padding: 0.45rem 0.7rem;
+            }
+
+            .lang-text {
+                font-size: 0.9rem;
+            }
+
+            .lang-flag {
+                font-size: 1.1rem;
+            }
+
+            .section h2::before,
+            .section h2::after {
+                width: 30px;
+            }
+
+            .section h2::before {
+                left: 10%;
+            }
+
+            .section h2::after {
+                right: 10%;
+            }
+
+            body[dir="rtl"] .section h2::before {
+                right: 10%;
+            }
+
+            body[dir="rtl"] .section h2::after {
+                left: 10%;
+            }
+
+            .menu-card {
+                padding: 1.5rem;
+            }
+
+            .price-tag {
+                font-size: 1.1rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0.3rem 0.8rem;
+                flex-wrap: wrap;
+                row-gap: 0.8rem;
+            }
+            
+            .logo-container {
+                gap: 0.5rem;
+                order: 1;
+                margin-right: 0;
+            }
+            
+            .logo-text {
+                font-size: 1.2rem;
+            }
+            
+            .logo {
+                height: 50px;
+                width: 50px;
+            }
+            
+            .nav-wrapper {
+                order: 3;
+                width: 100%;
+                margin-top: 0.5rem;
+            }
+            
+            .nav-container {
+                margin: 0;
+            }
+            
+            .nav-links {
+                gap: 0.4rem;
+            }
+            
+            .nav-links a {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.5rem;
+            }
+            
+            /* REORGANIZE MOBILE LAYOUT */
+            .search-container {
+                order: 2;
+                margin: 0 auto; /* Center the search field */
+                width: 100%; /* Take full width */
+                max-width: 300px; /* Limit width */
+                margin-top: 0.5rem; /* Add space above */
+            }
+            
+            .search-input {
+                width: 100%; /* Full width of container */
+                font-size: 0.85rem;
+                margin: 0.3rem;
+                padding: 0.45rem 0.9rem 0.45rem 2rem;
+            }
+            
+            .search-input:focus {
+                width: 100%; /* Keep full width on focus */
+            }
+            
+            .language-switch {
+                order: 4;
+                margin-left: auto;
+                padding: 0.35rem 0.7rem;
+            }
+            
+            .lang-text {
+                font-size: 0.8rem;
+            }
+            
+            .lang-flag {
+                font-size: 1rem;
+            }
+            
+            .content {
+                padding: 1.5rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+                margin-bottom: 3rem;
+            }
+            
+            .section h2::before,
+            .section h2::after {
+                display: none;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .menu-card h3 {
+                font-size: 1.3rem;
+            }
+            
+            .price-tag {
+                font-size: 1.1rem;
+                padding: 0.5rem 1rem;
+                min-width: 90px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .navbar {
+                padding: 0.6rem 0.5rem;
+            }
+            
+            .logo-text {
+                font-size: 1rem;
+            }
+            
+            .logo {
+                height:40px;
+                width:40px;
+            }
+            
+            .nav-links a {
+                font-size: 0.75rem;
+                padding: 0.35rem 0.4rem;
+            }
+            
+            /* Updated search for very small screens */
+            .search-container {
+                max-width: 250px;
+                margin-top: 0.3rem;
+            }
+            
+            .search-input {
+                width: 100%;
+                font-size: 0.8rem;
+                padding: 0.4rem 0.8rem 0.4rem 1.8rem;
+            }
+            
+            .search-input:focus {
+                width: 100%;
+            }
+            
+            .language-switch {
+                padding: 0.35rem 0.5rem;
+            }
+            
+            .lang-text {
+                font-size: 0.75rem;
+            }
+            
+            .lang-flag {
+                font-size: 0.9rem;
+            }
+            
+            .section h2 {
+                font-size: 1.7rem;
+            }
+            
+            .menu-card {
+                padding: 1.2rem;
+            }
+            
+            .price-tag {
+                font-size: 1rem;
+                padding: 0.4rem 0.8rem;
+                min-width: 80px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-text {
+                display: none;
+            }
+            
+            .nav-links a {
+                font-size: 0.7rem;
+                padding: 0.3rem;
+            }
+            
+            .search-container {
+                max-width: 220px;
+                margin-top: 0.2rem;
+            }
+            
+            .search-input {
+                width: 100%;
+                font-size: 0.75rem;
+                padding: 0.35rem 0.7rem 0.35rem 1.7rem;
+            }
+            
+            .search-input:focus {
+                width: 100%;
+            }
+            
+            .language-switch {
+                padding: 0.3rem;
+            }
+            
+            .lang-text {
+                display: none;
+            }
+            
+            .lang-flag {
+                font-size: 0.9rem;
+            }
+            
+            .nav-scroll-indicator {
+                width: 30px;
+            }
+            
+            .nav-scroll-indicator i {
+                width: 28px;
+                height: 28px;
+                font-size: 1rem;
+            }
+            
+            .section h2 {
+                font-size: 1.5rem;
+            }
+            
+            .menu-card h3 {
+                font-size: 1.2rem;
+            }
+            
+            .price-tag {
+                font-size: 0.9rem;
+                padding: 0.35rem 0.7rem;
+                min-width: 70px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .container {
+                max-width: 90% !important;
+            }
+        }
+
+        /* Styling for the new social media footer */
+        .social-footer {
+            background-color: #3D2C27;
+            /* Rich Mocha */
+        }
+
+        footer p {
+            color: #ddd;
+            font-size: 1rem;
+        }
+
+        footer h2 {
+            color: #ddd;
+            font-size: 1.2rem;
+        }
+
+        .social-icons .social-link {
+            color: #F8F6F4;
+            /* Creamy Foam icon color */
+            font-size: 1.5rem;
+            margin: 0 8px;
+            transition: color 0.3s;
+        }
+
+        .social-icons .social-link:hover {
+            color: #68B7BB;
+            /* Iced Teal hover effect */
+        }
+
+        /* Footer Styling */
+        .social-footer {
+            background-color: #3D2C27;
+            /* Rich Mocha */
+            color: #F8F6F4;
+            /* Creamy Foam */
+            padding: 2rem 0;
+            margin-top: 3rem;
+            border-top: 3px solid #6F4E37;
+            /* Espresso Shot */
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .social-icons {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap:10px;
+            
+        }
+
+        .social-icons h2 {
+            color: #ddd;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+
+        }
+
+        .social-icons h2 a {
+            color: #68B7BB;
+            /* Iced Teal */
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons h2 a:hover {
+            color: #4A9FA2;
+            text-decoration: underline;
+        }
+
+        .social-icons p {
+            color: #ddd;
+            font-size: 1rem;
+            margin: 0.5rem 0;
+        }
+
+        .social-link {
+            color: #F8F6F4;
+            /* Creamy Foam icon color */
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: all 0.3s ease;
+            background-color: rgba(111, 78, 55, 0.2);
+            /* Espresso Shot with opacity */
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            color: #68B7BB;
+            /* Iced Teal hover effect */
+            background-color: rgba(111, 78, 55, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .language-selector {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+            justify-content: center;
+        }
+
+        .lang-btn {
+            background-color: #6F4E37;
+            /* Espresso Shot */
+            color: #FFEBCD;
+            /* Blanched Almond */
+            border: 2px solid #6F4E37;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 60px;
+        }
+
+        .lang-btn:hover {
+            background-color: #3D2C27;
+            /* Rich Mocha */
+            transform: scale(1.05);
+        }
+
+        .lang-btn.active {
+            background-color: #68B7BB;
+            /* Iced Teal */
+            border-color: #68B7BB;
+            color: white;
+        }
+
+        /* RTL support for footer */
+        body[dir="rtl"] .social-icons h2,
+        body[dir="rtl"] .social-icons p {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Responsive footer */
+        @media (max-width: 768px) {
+            .social-footer {
+                padding: 1.5rem 0;
+                margin-top: 2rem;
+            }
+
+            .footer-container {
+                padding: 0 1.5rem;
+            }
+
+            .social-link {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+                margin: 0 10px;
+            }
+
+            .social-icons h2 {
+                font-size: 1.1rem;
+            }
+
+            .social-icons p {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .social-footer {
+                padding: 1rem 0;
+            }
+
+            .footer-container {
+                padding: 0 1rem;
+            }
+
+            .social-link {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+                margin: 0 8px;
+            }
+
+            .social-icons h2 {
+                font-size: 1rem;
+            }
+
+            .lang-btn {
+                padding: 6px 15px;
+                font-size: 0.9rem;
+                min-width: 50px;
+            }
+        }
+    </style>
+</head>
+
+<body dir="ltr">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <!-- Logo image - circular with no border -->
+            <img src="./Images/logo.jpg" alt="Drinks Logo" class="logo">
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search drinks..."
+                data-en="Search drinks..." data-ar="ابحث عن المشروبات...">
+        </div>
+
+        <!-- Language Switch -->
+        <div class="language-switch" id="languageSwitch">
+            <span class="lang-flag" id="langFlag">🇺🇸</span>
+            <span class="lang-text" id="langText">English</span>
+        </div>
+
+        <!-- Navigation Wrapper -->
+        <div class="nav-wrapper">
+            <!-- Left scroll indicator -->
+            <button class="nav-scroll-indicator left" id="leftIndicator">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            
+            <!-- Navigation Menu -->
+            <div class="nav-container" id="navContainer">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#cold-drinks" data-en="Cold drinks" data-ar="مشروبات باردة" class="nav-link">Cold drinks</a></li>
+                    <li><a href="#hot-drinks" data-en="Hot drinks" data-ar="مشروبات ساخنة" class="nav-link">Hot drinks</a></li>
+                    <li><a href="#mojito" data-en="Mojito" data-ar="موهيتو" class="nav-link">Mojito</a></li>
+                    <li><a href="#mix-mojito" data-en="Mix Mojito" data-ar="مكس موهيتو" class="nav-link">Mix Mojito</a></li>
+                    <li><a href="#other-drinks" data-en="Other drinks" data-ar="مشروبات أخرى" class="nav-link">Other drinks</a></li>
+                    <li><a href="#additions" data-en="Additions" data-ar="إضافات" class="nav-link">Additions</a></li>
+                    <li><a href="#sweets" data-en="Sweets" data-ar="حلويات" class="nav-link">Sweets</a></li>
+                </ul>
+            </div>
+            
+            <!-- Right scroll indicator -->
+            <button class="nav-scroll-indicator right" id="rightIndicator">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content">
+        <!-- Cold Drinks Section -->
+        <section class="section" id="cold-drinks">
+            <h2 id="coldDrinksTitle">Cold Drinks</h2>
+            <p id="coldDrinksDesc">Refreshing cold coffee drinks to enjoy any time.</p>
+            <div class="menu-grid" id="cold-drinks-grid">
+                <!-- Items will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Hot Drinks Section -->
+        <section class="section" id="hot-drinks">
+            <h2 id="hotDrinksTitle">Hot Drinks</h2>
+            <p id="hotDrinksDesc">Wide selection of traditional coffee and hot beverages.</p>
+            <div class="menu-grid" id="hot-drinks-grid">
+                <!-- Items will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Mojito Section -->
+        <section class="section" id="mojito">
+            <h2 id="mojitoTitle">Mojito</h2>
+            <p id="mojitoDesc">Refreshing mojito with various unique fruit flavors.</p>
+            <div class="menu-grid" id="mojito-grid">
+                <!-- Items will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Mix Mojito Section -->
+        <section class="section" id="mix-mojito">
+            <h2 id="mixMojitoTitle">Mix Mojito</h2>
+            <p id="mixMojitoDesc">Unique blend of special mojito flavors.</p>
+            <div class="menu-grid" id="mix-mojito-grid">
+                <!-- Items will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Other Drinks Section -->
+        <section class="section" id="other-drinks">
+            <h2 id="otherDrinksTitle">Other Drinks</h2>
+            <p id="otherDrinksDesc">Herbal teas, cocktails, and various traditional drinks.</p>
+            <div class="menu-grid" id="other-drinks-grid">
+                <!-- Items will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Additions Section -->
+        <section class="section" id="additions">
+            <h2 id="additionsTitle">Additions</h2>
+            <p id="additionsDesc">Add-ons to customize your drink as you like.</p>
+            <div class="menu-grid" id="additions-grid">
+                <!-- Items will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Sweets Section -->
+        <section class="section" id="sweets">
+            <h2 id="sweetsTitle">Sweets</h2>
+            <p id="sweetsDesc">Delicious desserts to complement your drink experience.</p>
+            <div class="menu-grid" id="sweets-grid">
+                <!-- Items will be populated by JavaScript -->
+            </div>
+        </section>
+    </main>
+    <footer id="footer" class="social-footer">
+        <div class="footer-container">
+            <div class="social-icons">
+                <a href="https://www.facebook.com/?locale=ar_AR" class="social-link" aria-label="Facebook"
+                    target="_blank">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.instagram.com/618.cafe?igsh=MThteWc2MGJlaDZhag==" class="social-link"
+                    aria-label="Instagram" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+            <h2>TEL: <a href="tel:+9630995533618" style="color: #68B7BB;">(+963) 995533618</a></h2>
+            <p id="copyrightText" data-en="&copy; 2026 All Rights reserved"
+                data-ar="&copy; جميع الحقوق محفوظة 2026"></p>
+            
+            <!-- Language selector buttons in footer -->
+            <div class="language-selector">
+                <button class="lang-btn" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="ar">العربية</button>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Your drink data arrays
+        let hotDrinks = [
+            { id: 1, img: "./Images/logo.jpg", desc: "A rich, concentrated shot of pure coffee beans", descar: "جرعة غنية ومركزة من حبوب البن الصافية", name: "اسبريسو", nameEn: "ESPRESSO", price: 90, type: 'hot' },
+            { id: 2, img: "./Images/logo.jpg", desc: "A shorter, sweeter, and more intense espresso shot", descar: "جرعة أقصر، أكثر حلاوة، وأكثر تركيزاً من الاسبريسو", name: "ريستريتو", nameEn: "RISTRETTO", price: 120, type: 'hot' },
+            { id: 3, img: "./Images/logo.jpg", desc: "Double the dose of our rich espresso for extra energy", descar: "جرعة مضاعفة من الاسبريسو الغني لطاقة إضافية", name: "اسبريسو دبل", nameEn: "DOUBLE ESPRESSO", price: 150, type: 'hot' },
+            { id: 4, img: "./Images/logo.jpg", desc: "Espresso marked with a dollop of milk foam", descar: "اسبريسو مع لمسة خفيفة من رغوة الحليب", name: "ميكياتو", nameEn: "MACCHIATO", price: 190, type: 'hot' },
+            { id: 5, img: "./Images/logo.jpg", desc: "Equal parts espresso and warm milk to balance the flavor", descar: "كميات متساوية من الاسبريسو والحليب الدافئ لمذاق متوازن", name: "كورتادو", nameEn: "CORTADO", price: 210, type: 'hot' },
+            { id: 6, img: "./Images/logo.jpg", desc: "Espresso topped with silky, thin micro-foam milk", descar: "اسبريسو مغطى بطبقة ناعمة ورقيقة من الحليب المبخر", name: "فلات وايت", nameEn: "FLAT WHITE", price: 230, type: 'hot' },
+            { id: 7, img: "./Images/logo.jpg", desc: "Smooth espresso with steamed milk and a light layer of foam", descar: "اسبريسو ناعم مع حليب مبخر وطبقة خفيفة من الرغوة", name: "لاتيه", nameEn: "LATTE", price: 250, type: 'hot' },
+            { id: 8, img: "./Images/logo.jpg", desc: "A perfect balance of espresso, steamed milk, and thick foam", descar: "توازن مثالي بين الاسبريسو، الحليب المبخر، والرغوة الكثيفة", name: "كابتشينو", nameEn: "CAPPUCCINO", price: 250, type: 'hot' },
+            { id: 9, img: "./Images/logo.jpg", desc: "Classic latte infused with sweet caramel syrup", descar: "لاتيه كلاسيكي ممزوج بشراب الكراميل الحلو", name: "كراميل لاتيه", nameEn: "CARAMEL LATTE", price: 300, type: 'hot' },
+            { id: 10, img: "./Images/logo.jpg", desc: "Sweet coffee made with espresso and condensed milk", descar: "قهوة حلوة المذاق محضرة من الاسبريسو والحليب المكثف", name: "سبانش لاتيه", nameEn: "SPANISH LATTE", price: 300, type: 'hot' },
+            { id: 11, img: "./Images/logo.jpg", desc: "Premium green tea powder whisked with steamed milk", descar: "مسحوق الشاي الأخضر الفاخر مخفوق مع الحليب المبخر", name: "ماتشا لاتيه", nameEn: "MATCHA LATTE", price: 350, type: 'hot' },
+            { id: 12, img: "./Images/logo.jpg", desc: "Espresso and milk sweetened with aromatic vanilla", descar: "اسبريسو وحليب محلى بنكهة الفانيليا العطرية", name: "فانيلا لاتيه", nameEn: "VANILLA LATTE", price: 300, type: 'hot' },
+            { id: 13, img: "./Images/logo.jpg", desc: "Rich nutty pistachio flavor blended with creamy coffee", descar: "نكهة الفستق الغنية ممزوجة مع القهوة الكريمية", name: "بستاشيو لاتيه", nameEn: "PISTACHIO LATTE", price: 350, type: 'hot' },
+            { id: 14, img: "./Images/logo.jpg", desc: "Freshly brewed black coffee from our daily selection", descar: "قهوة سوداء طازجة التحضير من اختيارنا اليومي", name: "قهوة اليوم", nameEn: "COFFEE OF DAY", price: 100, type: 'hot' },
+            { id: 15, img: "./Images/logo.jpg", desc: "A longer espresso pull for a milder, larger coffee", descar: "استخلاص أطول للاسبريسو لقهوة أخف وأكبر حجماً", name: "لونقو", nameEn: "LUNGO", price: 200, type: 'hot' },
+            { id: 16, img: "./Images/logo.jpg", desc: "Hand-poured coffee highlighting distinct bean notes", descar: "قهوة مقطرة يدوياً تبرز إيحاءات البن المميزة", name: "قهوة مقطرة V60", nameEn: "V60 DRIP COFFEE", price: 300, type: 'hot' },
+            { id: 17, img: "./Images/logo.jpg", desc: "Creamy, melted chocolate mixed with warm milk", descar: "شوكلاتة ذائبة وكريمية ممزوجة بالحليب الدافئ", name: "هوت شوكلت", nameEn: "HOT CHOCOLATE", price: 150, type: 'hot' },
+            { id: 18, img: "./Images/logo.jpg", desc: "Traditional unfiltered coffee, rich and intense", descar: "قهوة تقليدية غير مفلترة، غنية ومركزة", name: "قهوة تركية كبير", nameEn: "TURKISH COFFEE LARGE", price: 200, type: 'hot' },
+            { id: 19, img: "./Images/logo.jpg", desc: "Traditional unfiltered coffee, rich and intense", descar: "قهوة تقليدية غير مفلترة، غنية ومركزة", name: "قهوة تركية وسط", nameEn: "TURKISH COFFEE MEDIUM", price: 150, type: 'hot' },
+            { id: 20, img: "./Images/logo.jpg", desc: "Traditional unfiltered coffee, rich and intense", descar: "قهوة تقليدية غير مفلترة، غنية ومركزة", name: "قهوة تركية صغير", nameEn: "TURKISH COFFEE SMALL", price: 100, type: 'hot' },
+            { id: 21, img: "./Images/logo.jpg", desc: "A delicious blend of espresso, steamed milk, and chocolate", descar: "مزيج لذيذ من الاسبريسو، الحليب المبخر، والشوكلاتة", name: "موكا", nameEn: "MOCHA", price: 300, type: 'hot' },
+            { id: 22, img: "./Images/logo.jpg", desc: "Espresso with milk and sweet white chocolate sauce", descar: "اسبريسو مع الحليب وصوص الشوكلاتة البيضاء الحلوة", name: "وايت موكا", nameEn: "WHITE MOCHA", price: 300, type: 'hot' },
+            { id: 23, img: "./Images/logo.jpg", desc: "Espresso diluted with hot water for a classic black coffee", descar: "اسبريسو مخفف بالماء الساخن لمذاق القهوة السوداء الكلاسيكي", name: "امريكانو", nameEn: "AMERICANO", price: 190, type: 'hot' },
+            { id: 24, img: "./Images/logo.jpg", desc: "Traditional Japanese green tea whisked with hot water", descar: "شاي أخضر ياباني تقليدي مخفوق مع الماء الساخن", name: "ماتشا", nameEn: "MATCHA", price: 300, type: 'hot' }
+        ];
+
+        let coldDrinks = [
+            { id: 1, img: "./Images/logo.jpg", desc: "Chilled, freshly brewed black coffee", descar: "قهوة سوداء طازجة ومبردة", name: "قهوة اليوم", nameEn: "COFFEE OF DAY", price: 100, type: 'cold' },
+            { id: 2, img: "./Images/logo.jpg", desc: "Espresso and water served over ice", descar: "اسبريسو وماء يقدم مع الثلج", name: "امريكانو", nameEn: "AMERICANO", price: 190, type: 'cold' },
+            { id: 3, img: "./Images/logo.jpg", desc: "Iced coffee with milk and sweet caramel", descar: "قهوة مثلجة مع الحليب والكراميل الحلو", name: "كراميل لاتيه", nameEn: "CARAMEL LATTE", price: 400, type: 'cold' },
+            { id: 4, img: "./Images/logo.jpg", desc: "Cold drip coffee tailored to your taste", descar: "قهوة مقطرة باردة محضرة حسب ذوقك", name: "قهوة مقطرة V60", nameEn: "V60 DRIP COFFEE", price: 300, type: 'cold' },
+            { id: 5, img: "./Images/logo.jpg", desc: "Cold milk and rich espresso over ice", descar: "حليب بارد واسبريسو غني مع الثلج", name: "لاتيه", nameEn: "LATTE", price: 350, type: 'cold' },
+            { id: 6, img: "./Images/logo.jpg", desc: "Sweet condensed milk coffee served ice-cold", descar: "قهوة بالحليب المكثف الحلو تقدم مثلجة", name: "سبانش لاتيه", nameEn: "SPANISH LATTE", price: 400, type: 'cold' },
+            { id: 7, img: "./Images/logo.jpg", desc: "Iced milky coffee with vanilla syrup", descar: "قهوة بالحليب مثلجة مع شراب الفانيليا", name: "فانيلا لاتيه", nameEn: "VANILLA LATTE", price: 400, type: 'cold' },
+            { id: 8, img: "./Images/logo.jpg", desc: "Iced green tea matcha with cold milk", descar: "شاي ماتشا الأخضر المثلج مع الحليب البارد", name: "ماتشا لاتيه", nameEn: "MATCHA LATTE", price: 400, type: 'cold' },
+            { id: 9, img: "./Images/logo.jpg", desc: "Iced coffee blended with pistachio sauce", descar: "قهوة مثلجة ممزوجة بصوص الفستق", name: "بستاشيو لاتيه", nameEn: "PISTACHIO LATTE", price: 400, type: 'cold' },
+            { id: 10, img: "./Images/logo.jpg", desc: "Iced espresso with white chocolate sweetness", descar: "اسبريسو مثلج مع حلاوة الشوكلاتة البيضاء", name: "وايت موكا", nameEn: "WHITE MOCHA", price: 400, type: 'cold' },
+            { id: 11, img: "./Images/logo.jpg", desc: "Iced dark chocolate coffee blend", descar: "مزيج القهوة والشوكلاتة الداكنة المثلج", name: "شوكلت موكا", nameEn: "CHOCOLATE MOCHA", price: 400, type: 'cold' },
+            { id: 12, img: "./Images/logo.jpg", desc: "Shaken espresso shot served over ice", descar: "جرعة اسبريسو مخفوقة تقدم مع الثلج", name: "اسبريسو ice", nameEn: "ICED ESPRESSO", price: 150, type: 'cold' },
+            { id: 13, img: "./Images/logo.jpg", desc: "Slow-steeped cold coffee for a smooth finish", descar: "قهوة منقوعة ببطء لمذاق بارد وسلس", name: "كولد برو", nameEn: "COLD BREW", price: "", type: 'cold' },
+        ];
+
+        let herbDrinks = [
+            { id: 1, img: "./Images/logo.jpg", desc: "A soothing blend of mixed herbal flowers", descar: "مزيج مهدئ من زهور الأعشاب المتنوعة", name: "زهورات", nameEn: "HIBISCUS / HERBAL TEA", price: 50, type: 'herb' },
+            { id: 2, img: "./Images/logo.jpg", desc: "Warm mix for digestion and comfort", descar: "مزيج دافئ يساعد على الهضم والراحة", name: "كمون ليمون", nameEn: "CUMIN LEMON TEA", price: 50, type: 'herb' },
+            { id: 3, img: "./Images/logo.jpg", desc: "Zesty and spicy drink to boost immunity", descar: "مشروب حار ومنعش لتعزيز المناعة", name: "زنجبيل ليمون", nameEn: "GINGER LEMON TEA", price: 50, type: 'herb' },
+            { id: 4, img: "./Images/logo.jpg", desc: "Classic antioxidant-rich green tea", descar: "شاي أخضر كلاسيكي غني بمضادات الأكسدة", name: "شاي اخضر", nameEn: "GREEN TEA", price: 50, type: 'herb' },
+            { id: 5, img: "./Images/logo.jpg", desc: "Green tea infused with fresh mint leaves", descar: "شاي أخضر منكه بأوراق النعناع الطازجة", name: "شاي اخضر نعناع", nameEn: "GREEN TEA WITH MINT", price: 50, type: 'herb' },
+            { id: 6, img: "./Images/logo.jpg", desc: "Tart and refreshing red hibiscus flower tea", descar: "شاي زهرة الكركديه الأحمر المنعش واللذيذ", name: "شاي كركديه", nameEn: "HIBISCUS TEA", price: 50, type: 'herb' },
+            { id: 7, img: "./Images/logo.jpg", desc: "Classic brewed black tea", descar: "شاي أحمر مخمر بالطريقة الكلاسيكية", name: "شاي", nameEn: "TEA", price: 50, type: 'other' },
+            { id: 8, img: "./Images/logo.jpg", desc: "Slow-brewed tea with a deep, traditional flavor", descar: "شاي مخمر ببطء بنكهة تقليدية عميقة", name: "شاي سماور (هيل، معطر، عادي)", nameEn: "SAMOVAR TEA", price: 100, type: 'other' },
+            { id: 15, img: "./Images/logo.jpg", desc: "Traditional Japanese green tea whisked with cold water", descar: "شاي أخضر ياباني تقليدي مخفوق مع الماء البارد", name: "ماتشا", nameEn: "MATCHA", price: 350, type: 'cold' }
+        ];
+
+        let cocktails = [
+            { id: 1, img: "./Images/logo.jpg", desc: "Fresh strawberries blended with creamy milk", descar: "فراولة طازجة ممزوجة مع الحليب الكريمي", name: "كوكتيل فراولة حليب", nameEn: "STRAWBERRY MILK COCKTAIL", price: 300, type: 'cocktail' },
+            { id: 2, img: "./Images/logo.jpg", desc: "A classic duo of strawberry and banana with milk", descar: "الثنائي الكلاسيكي من الفراولة والموز مع الحليب", name: "كوكتيل فراولة وموز حليب", nameEn: "STRAWBERRY BANANA MILK COCKTAIL", price: 350, type: 'cocktail' },
+            { id: 3, img: "./Images/logo.jpg", desc: "Tropical sweet mango blended with milk", descar: "مانجو استوائية حلوة ممزوجة مع الحليب", name: "كوكتيل مانجا حليب", nameEn: "MANGO MILK COCKTAIL", price: 400, type: 'cocktail' },
+            { id: 4, img: "./Images/logo.jpg", desc: "A sweet mix of mango and strawberry with milk", descar: "مزيج حلو من المانجو والفراولة مع الحليب", name: "كوكتيل مانجا فراولة حليب", nameEn: "MANGO STRAWBERRY MILK COCKTAIL", price: 450, type: 'cocktail' }
+        ];
+
+        let desserts = [
+            { id: 1, img: "./Images/logo.jpg", desc: "Freshly baked crunchy cookies with chocolate chips", descar: "كوكيز مقرمشة محضرة طازجة برقائق الشوكولاتة", name: "كوكيز", nameEn: "COOKIES", price: 170, type: 'dessert' },
+            { id: 2, img: "./Images/logo.jpg", desc: "Classic Italian dessert with coffee-soaked ladyfingers", descar: "حلوى إيطالية كلاسيكية مع أصابع الليدي المنقوعة بالقهوة", name: "تراميسو", nameEn: "TIRAMISU", price: 200, type: 'dessert' },
+            { id: 3, img: "./Images/logo.jpg", desc: "Creamy cheesecake with berry, lotus, or strawberry topping", descar: "تشيز كيك كريمي مع طبقة من التوت، اللوتس، أو الفراولة", name: "تشيز كيك (توت، لوتس، فراولة)", nameEn: "CHEESECAKE", price: 200, type: 'dessert' },
+            { id: 4, img: "./Images/logo.jpg", desc: "Traditional sweet pastry with date filling", descar: "معجنات تقليدية حلوة محشوة بالتمر", name: "كليجا", nameEn: "KLEIJA", price: 50, type: 'dessert' },
+            { id: 5, img: "./Images/logo.jpg", desc: "Soft baked cake with various flavors", descar: "كعكة طرية مخبوزة بنكهات متنوعة", name: "مافن", nameEn: "MUFFIN", price: 150, type: 'dessert' }
+        ];
+
+        let otherDrinks = [
+            { id: 1, img: "./Images/logo.jpg", desc: "Warm, creamy pudding drink topped with cinnamon", descar: "مشروب شتوي دافئ وكريمي مزين بالقرفة", name: "سحلب", nameEn: "SAHLAB", price: 100, type: 'other' },
+            { id: 2, img: "./Images/logo.jpg", desc: "Authentic Arabic coffee brewed with premium cardamom", descar: "قهوة عربية أصيلة محضرة بالهيل الفاخر", name: "دلة قهوة سعودية صغيرة", nameEn: "SAUDI COFFEE SMALL DALLAH", price: 400, type: 'other' },
+            { id: 3, img: "./Images/logo.jpg", desc: "Authentic Arabic coffee brewed with premium cardamom", descar: "قهوة عربية أصيلة محضرة بالهيل الفاخر", name: "دلة قهوة سعودية كبيرة", nameEn: "SAUDI COFFEE LARGE DALLAH", price: 600, type: 'other' },
+            { id: 4, img: "./Images/logo.jpg", desc: "Authentic Arabic coffee brewed with premium cardamom", descar: "قهوة عربية أصيلة محضرة بالهيل الفاخر", name: "كوب قهوة سعودية", nameEn: "SAUDI COFFEE CUP", price: 250, type: 'other' },
+        ];
+
+        let additions = [
+            { id: 1, img: "./Images/logo.jpg", desc: "Add steamed or cold milk to your drink", descar: "أضف الحليب المبخر أو البارد إلى مشروبك", name: "الحليب", nameEn: "MILK", price: 50, type: 'addition' },
+            { id: 2, img: "./Images/logo.jpg", desc: "Add almond, oat, or soy milk as an alternative", descar: "أضف حليب اللوز، الشوفان، أو الصويا كبديل", name: "الحليب البديل", nameEn: "ALTERNATIVE MILK", price: 50, type: 'addition' },
+            { id: 3, img: "./Images/logo.jpg", desc: "Add sweet condensed milk Spanish-style flavor", descar: "أضف نكهة الحليب المكثف الحلو على الطريقة الإسبانية", name: "نكهة سبيانش", nameEn: "SPANISH FLAVOR", price: 50, type: 'addition' },
+            { id: 4, img: "./Images/logo.jpg", desc: "Add an extra shot of espresso for stronger coffee", descar: "أضف جرعة إضافية من الإسبريسو لقهوة أقوى", name: "اسبريسو إضافي", nameEn: "EXTRA SHOT", price: 300, type: 'addition' },
+            { id: 5, img: "./Images/logo.jpg", desc: "Add water to dilute your coffee or tea", descar: "أضف الماء لتخفيف قهوتك أو شايك", name: "ماء", nameEn: "WATER", price: 50, type: 'addition' },
+            { id: 6, img: "./Images/logo.jpg", desc: "Add sweet caramel syrup for extra sweetness", descar: "أضف شراب الكراميل الحلو للحلاوة الإضافية", name: "كراميل", nameEn: "CARAMEL", price: 40, type: 'addition' }
+        ];
+
+        let mojitoArray = [
+            { id: 1, img: "./Images/logo.jpg", desc: "Refreshing soda mix with raspberry, mint, and lime", descar: "مشروب غازي منعش بنكهة الراز بيري مع النعناع والليمون", name: "راز بيري", nameEn: "RASPBERRY", price: 200, type: 'mojito' },
+            { id: 2, img: "./Images/logo.jpg", desc: "Refreshing soda mix with strawberry, mint, and lime", descar: "مشروب غازي منعش بنكهة الفراولة مع النعناع والليمون", name: "فراولة", nameEn: "STRAWBERRY", price: 200, type: 'mojito' },
+            { id: 3, img: "./Images/logo.jpg", desc: "Refreshing soda mix with passion fruit, mint, and lime", descar: "مشروب غازي منعش بنكهة الباشن فروت مع النعناع والليمون", name: "باشن فروت", nameEn: "PASSION FRUIT", price: 200, type: 'mojito' },
+            { id: 4, img: "./Images/logo.jpg", desc: "Refreshing soda mix with watermelon, mint, and lime", descar: "مشروب غازي منعش بنكهة البطيخ مع النعناع والليمون", name: "بطيخ", nameEn: "WATERMELON", price: 200, type: 'mojito' },
+            { id: 5, img: "./Images/logo.jpg", desc: "Chilled tea infused with sweet peach flavor", descar: "شاي مثلج بنكهة الدراق الحلوة", name: "ايس تي دراق", nameEn: "PEACH ICE TEA", price: 250, type: 'mojito' },
+            { id: 6, img: "./Images/logo.jpg", desc: "A blend of exotic island fruits and soda", descar: "مزيج من الفواكه الاستوائية والشراب الغازي", name: "استوائي", nameEn: "TROPICAL", price: 200, type: 'mojito' },
+            { id: 7, img: "./Images/logo.jpg", desc: "Refreshing soda mix with blueberry, mint, and lime", descar: "مشروب غازي منعش بنكهة التوت الأزرق مع النعناع والليمون", name: "بلو بيري", nameEn: "BLUEBERRY", price: 200, type: 'mojito' },
+            { id: 8, img: "./Images/logo.jpg", desc: "Refreshing soda mix with pomegranate, mint, and lime", descar: "مشروب غازي منعش بنكهة الرمان مع النعناع والليمون", name: "رمان", nameEn: "POMEGRANATE", price: 200, type: 'mojito' },
+            { id: 9, img: "./Images/logo.jpg", desc: "Refreshing soda mix with red berries, mint, and lime", descar: "مشروب غازي منعش بنكهة التوت الأحمر مع النعناع والليمون", name: "رد بيري", nameEn: "RED BERRY", price: 200, type: 'mojito' },
+            { id: 10, img: "./Images/logo.jpg", desc: "Citrusy blue curacao soda mix", descar: "مزيج غازي بنكهة قشر البرتقال الأزرق المنعش", name: "بلو هاواي", nameEn: "BLUE HAWAII", price: 200, type: 'mojito' },
+            { id: 11, img: "./Images/logo.jpg", desc: "Refreshing soda mix with mango, mint, and lime", descar: "مشروب غازي منعش بنكهة المانجو مع النعناع والليمون", name: "مانجا", nameEn: "MANGO", price: 200, type: 'mojito' }
+        ];
+
+        let mojitoMixArray = [
+            { id: 1, img: "./Images/logo.jpg", desc: "A sweet fusion of strawberry and raspberry with soda", descar: "دمج حلو بين الفراولة والراز بيري مع الصودا", name: "فراولة و راز بيري", nameEn: "STRAWBERRY & RASPBERRY", price: 250, type: 'mojito-mix' },
+            { id: 2, img: "./Images/logo.jpg", desc: "A sweet fusion of strawberry and watermelon with soda", descar: "دمج حلو بين الفراولة والبطيخ مع الصودا", name: "فراولة وبطيخ", nameEn: "STRAWBERRY & WATERMELON", price: 250, type: 'mojito-mix' },
+            { id: 3, img: "./Images/logo.jpg", desc: "A sweet fusion of strawberry and passion fruit with soda", descar: "دمج حلو بين الفراولة والباشن فروت مع الصودا", name: "فراولة وباشن", nameEn: "STRAWBERRY & PASSION", price: 250, type: 'mojito-mix' },
+            { id: 4, img: "./Images/logo.jpg", desc: "Refreshing watermelon paired with passion fruit flavors", descar: "نكهة البطيخ المنعشة مقترنة بالباشن فروت", name: "بطيخ وباشن", nameEn: "WATERMELON & PASSION", price: 250, type: 'mojito-mix' },
+            { id: 5, img: "./Images/logo.jpg", desc: "Exotic tropical blend mixed with passion fruit zest", descar: "مزيج استوائي مثير مخلوط مع نكهة الباشن فروت", name: "استوائي وباشن", nameEn: "TROPICAL & PASSION", price: 250, type: 'mojito-mix' },
+            { id: 6, img: "./Images/logo.jpg", desc: "Exotic tropical blend mixed with refreshing watermelon", descar: "مزيج استوائي مثير مخلوط مع نكهة البطيخ", name: "استوائي وبطيخ", nameEn: "TROPICAL & WATERMELON", price: 250, type: 'mojito-mix' },
+            { id: 7, img: "./Images/logo.jpg", desc: "Exotic tropical blend mixed with sweet strawberry", descar: "مزيج استوائي مثير مخلوط مع نكهة الفراولة", name: "استوائي وفراولة", nameEn: "TROPICAL & STRAWBERRY", price: 250, type: 'mojito-mix' },
+            { id: 8, img: "./Images/logo.jpg", desc: "Exotic tropical blend mixed with tart raspberry", descar: "مزيج استوائي مثير مخلوط مع نكهة الراز بيري", name: "استوائي وراز بيري", nameEn: "TROPICAL & RASPBERRY", price: 250, type: 'mojito-mix' },
+            { id: 9, img: "./Images/logo.jpg", desc: "Refreshing watermelon paired with raspberry flavors", descar: "نكهة البطيخ المنعشة مقترنة بالراز بيري", name: "بطيخ وراز بيري", nameEn: "WATERMELON & RASPBERRY", price: 250, type: 'mojito-mix' },
+            { id: 10, img: "./Images/logo.jpg", desc: "A sparkling medley of various berries", descar: "مزيج فوار من أنواع التوت المشكل", name: "مكس توت", nameEn: "MIXED BERRIES", price: 250, type: 'mojito-mix' },
+            { id: 11, img: "./Images/logo.jpg", desc: "Iced tea lifted with peach and passion fruit notes", descar: "شاي مثلج معزز بنكهات الدراق والباشن فروت", name: "ايس تي دراق وباشن", nameEn: "PEACH ICE TEA & PASSION", price: 300, type: 'mojito-mix' },
+            { id: 12, img: "./Images/logo.jpg", desc: "Iced tea lifted with peach and tropical notes", descar: "شاي مثلج معزز بنكهات الدراق والفواكه الاستوائية", name: "ايس تي دراق واستوائي", nameEn: "PEACH ICE TEA & TROPICAL", price: 300, type: 'mojito-mix' }
+        ];
+
+        // Menu data organized by category using your provided arrays
+        const menuData = {
+            "cold-drinks": coldDrinks.map(item => ({
+                id: item.id,
+                nameEn: item.nameEn,
+                nameAr: item.name,
+                descriptionEn: item.desc || "Refreshing cold beverage",
+                descriptionAr: item.descar || "مشروب بارد منعش",
+                price: item.price ? `${item.price} S.P` : "قريباً",
+                priceAr: item.price ? `${item.price} ل.س` : "قريباً",
+                img: item.img
+            })),
+
+            "hot-drinks": hotDrinks.map(item => ({
+                id: item.id,
+                nameEn: item.nameEn,
+                nameAr: item.name,
+                descriptionEn: item.desc || "Warm and comforting hot beverage",
+                descriptionAr: item.descar || "مشروب ساخن دافئ ومريح",
+                price: `${item.price} S.P`,
+                priceAr: `${item.price} ل.س`,
+                img: item.img
+            })),
+
+            "mojito": mojitoArray.map(item => ({
+                id: item.id,
+                nameEn: item.nameEn,
+                nameAr: item.name,
+                descriptionEn: item.desc || "Refreshing mojito drink",
+                descriptionAr: item.descar || "مشروب موهيتو منعش",
+                price: `${item.price} S.P`,
+                priceAr: `${item.price} ل.س`,
+                img: item.img
+            })),
+
+            "mix-mojito": mojitoMixArray.map(item => ({
+                id: item.id,
+                nameEn: item.nameEn,
+                nameAr: item.name,
+                descriptionEn: item.desc || "Mixed mojito with delicious flavors",
+                descriptionAr: item.descar || "موهيتو مخلوط بنكهات لذيذة",
+                price: `${item.price} S.P`,
+                priceAr: `${item.price} ل.س`,
+                img: item.img
+            })),
+
+            "other-drinks": otherDrinks.map(item => ({
+                id: item.id,
+                nameEn: item.nameEn,
+                nameAr: item.name,
+                descriptionEn: item.desc || "Traditional and specialty drinks",
+                descriptionAr: item.descar || "مشروبات تقليدية ومتخصصة",
+                price: `${item.price} S.P`,
+                priceAr: `${item.price} ل.س`,
+                img: item.img
+            })),
+
+            "additions": additions.map(item => ({
+                id: item.id,
+                nameEn: item.nameEn,
+                nameAr: item.name,
+                descriptionEn: item.desc || "Additional items for your drink",
+                descriptionAr: item.descar || "إضافات لمشروبك",
+                price: `${item.price} S.P`,
+                priceAr: `${item.price} ل.س`,
+                img: item.img
+            })),
+
+            "sweets": desserts.map(item => ({
+                id: item.id,
+                nameEn: item.nameEn,
+                nameAr: item.name,
+                descriptionEn: item.desc || "Delicious dessert item",
+                descriptionAr: item.descar || "حلويات لذيذة",
+                price: `${item.price} S.P`,
+                priceAr: `${item.price} ل.س`,
+                img: item.img
+            }))
+        };
+
+        // Add herb drinks to other drinks category
+        menuData["other-drinks"] = menuData["other-drinks"].concat(
+            herbDrinks.map(item => ({
+                id: item.id + 100, // Adding offset to avoid ID conflicts
+                nameEn: item.nameEn,
+                nameAr: item.name,
+                descriptionEn: item.desc || "Herbal tea drink",
+                descriptionAr: item.descar || "شاي أعشاب",
+                price: `${item.price} S.P`,
+                priceAr: `${item.price} ل.س`,
+                img: item.img
+            }))
+        );
+
+        // Add cocktails to other drinks category
+        menuData["other-drinks"] = menuData["other-drinks"].concat(
+            cocktails.map(item => ({
+                id: item.id + 200, // Adding offset to avoid ID conflicts
+                nameEn: item.nameEn,
+                nameAr: item.name,
+                descriptionEn: item.desc || "Creamy cocktail drink",
+                descriptionAr: item.descar || "كوكتيل كريمي",
+                price: `${item.price} S.P`,
+                priceAr: `${item.price} ل.س`,
+                img: item.img
+            }))
+        );
+
+        // DOM Elements
+        const languageSwitch = document.getElementById('languageSwitch');
+        const langFlag = document.getElementById('langFlag');
+        const langText = document.getElementById('langText');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const searchInput = document.getElementById('searchInput');
+        const navContainer = document.getElementById('navContainer');
+        const leftIndicator = document.getElementById('leftIndicator');
+        const rightIndicator = document.getElementById('rightIndicator');
+
+        // Content elements
+        const sectionIds = [
+            'cold-drinks', 'hot-drinks', 'mojito',
+            'mix-mojito', 'other-drinks', 'additions', 'sweets'
+        ];
+
+        // Language state (true = English, false = Arabic)
+        let isEnglish = true;
+
+        // Category icons
+        const categoryIcons = {
+            "cold-drinks": "fas fa-snowflake",
+            "hot-drinks": "fas fa-mug-hot",
+            "mojito": "fas fa-cocktail",
+            "mix-mojito": "fas fa-wine-glass-alt",
+            "other-drinks": "fas fa-glass-whiskey",
+            "additions": "fas fa-plus-circle",
+            "sweets": "fas fa-cookie-bite"
+        };
+
+        // Arabic translations for section titles and descriptions
+        const arabicTranslations = {
+            coldDrinksTitle: "مشروبات باردة",
+            coldDrinksDesc: "مشروبات قهوة باردة منعشة لتستمتع بها في أي وقت.",
+
+            hotDrinksTitle: "مشروبات ساخنة",
+            hotDrinksDesc: "تشكيلة واسعة من القهوة والمشروبات الساخنة التقليدية.",
+
+            mojitoTitle: "موهيتو",
+            mojitoDesc: "موهيتو منعش بنكهات فواكه متنوعة ومميزة.",
+
+            mixMojitoTitle: "مكس موهيتو",
+            mixMojitoDesc: "مزيج مميز من نكهات الموهيتو الفريدة.",
+
+            otherDrinksTitle: "مشروبات أخرى",
+            otherDrinksDesc: "شاي أعشاب، كوكتيلات، ومشروبات تقليدية متنوعة.",
+
+            additionsTitle: "إضافات",
+            additionsDesc: "إضافات لتخصيص مشروبك حسب رغبتك.",
+
+            sweetsTitle: "حلويات",
+            sweetsDesc: "حلويات لذيذة تكمل تجربة المشروب."
+        };
+
+        // English original text
+        const englishText = {
+            coldDrinksTitle: "Cold Drinks",
+            coldDrinksDesc: "Refreshing cold coffee drinks to enjoy any time.",
+
+            hotDrinksTitle: "Hot Drinks",
+            hotDrinksDesc: "Wide selection of traditional coffee and hot beverages.",
+
+            mojitoTitle: "Mojito",
+            mojitoDesc: "Refreshing mojito with various unique fruit flavors.",
+
+            mixMojitoTitle: "Mix Mojito",
+            mixMojitoDesc: "Unique blend of special mojito flavors.",
+
+            otherDrinksTitle: "Other Drinks",
+            otherDrinksDesc: "Herbal teas, cocktails, and various traditional drinks.",
+
+            additionsTitle: "Additions",
+            additionsDesc: "Add-ons to customize your drink as you like.",
+
+            sweetsTitle: "Sweets",
+            sweetsDesc: "Delicious desserts to complement your drink experience."
+        };
+
+        // Update footer language function
+        function updateFooterLanguage() {
+            const copyrightText = document.getElementById('copyrightText');
+            if (copyrightText) {
+                if (isEnglish) {
+                    copyrightText.textContent = copyrightText.getAttribute('data-en');
+                } else {
+                    copyrightText.textContent = copyrightText.getAttribute('data-ar');
+                }
+            }
+        }
+
+        // Initialize the page
+        function initPage() {
+            renderAllMenuItems();
+            setupScrollHighlighting();
+            setupNavScrollIndicators();
+            updateNavScrollIndicators();
+            updateFooterLanguage();
+            setupFooterLanguageButtons();
+        }
+
+        // Render all menu items by category
+        function renderAllMenuItems() {
+            // Render items for each category
+            for (const category in menuData) {
+                const grid = document.getElementById(`${category}-grid`);
+                if (grid) {
+                    grid.innerHTML = '';
+
+                    menuData[category].forEach(item => {
+                        const card = document.createElement('div');
+                        card.className = `menu-card ${category}`;
+                        card.dataset.id = item.id;
+
+                        const name = isEnglish ? item.nameEn : item.nameAr;
+                        const description = isEnglish ? item.descriptionEn : item.descriptionAr;
+                        const price = isEnglish ? item.price : item.priceAr;
+                        const iconClass = categoryIcons[category] || "fas fa-utensils";
+
+                        card.innerHTML = `
+                    <div class="category-indicator ${category}">
+                        <i class="${iconClass}"></i>
+                        <span>${getCategoryDisplayName(category)}</span>
+                    </div>
+                    <div class="card-header">
+                        <h3>${name}</h3>
+                    </div>
+                    <p>${description}</p>
+                    <div class="price-container">
+                        <div class="price-tag">${price}</div>
+                    </div>
+                `;
+
+                        grid.appendChild(card);
+                    });
+                }
+            }
+        }
+
+        // Get display name for category indicator
+        function getCategoryDisplayName(category) {
+            const categoryNames = {
+                "cold-drinks": isEnglish ? "Cold Drink" : "شراب بارد",
+                "hot-drinks": isEnglish ? "Hot Drink" : "شراب ساخن",
+                "mojito": isEnglish ? "Mojito" : "موهيتو",
+                "mix-mojito": isEnglish ? "Mix Mojito" : "مكس موهيتو",
+                "other-drinks": isEnglish ? "Other Drink" : "شراب آخر",
+                "additions": isEnglish ? "Add-on" : "إضافة",
+                "sweets": isEnglish ? "Sweet" : "حلويات"
+            };
+
+            return categoryNames[category] || category;
+        }
+
+        // Center the active nav link in the navbar
+        function centerActiveNavLink(activeLink) {
+            if (!activeLink) return;
+
+            const navContainerWidth = navContainer.offsetWidth;
+            const linkOffsetLeft = activeLink.offsetLeft;
+            const linkWidth = activeLink.offsetWidth;
+
+            // Calculate scroll position to center the link
+            const scrollPosition = linkOffsetLeft - (navContainerWidth / 2) + (linkWidth / 2);
+
+            // Smooth scroll to center the active link
+            navContainer.scrollTo({
+                left: scrollPosition,
+                behavior: 'smooth'
+            });
+
+            // Update scroll indicators after scrolling
+            setTimeout(updateNavScrollIndicators, 300);
+        }
+
+        // Set up scroll highlighting with centering
+        function setupScrollHighlighting() {
+            let scrollTimeout;
+
+            // Function to update active nav link based on scroll position
+            function updateActiveNavLink() {
+                const sections = document.querySelectorAll('.section');
+                const navLinks = document.querySelectorAll('.nav-link');
+
+                let currentSectionId = '';
+                let activeLink = null;
+
+                // Find which section is currently in view
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 150;
+                    const sectionHeight = section.clientHeight;
+                    const scrollPosition = window.pageYOffset;
+
+                    if (scrollPosition >= sectionTop &&
+                        scrollPosition < sectionTop + sectionHeight) {
+                        currentSectionId = section.id;
+                    }
+                });
+
+                // Update nav links and find the active one
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+
+                    if (link.getAttribute('href') === `#${currentSectionId}`) {
+                        link.classList.add('active');
+                        activeLink = link;
+                    }
+                });
+
+                // If no section is in view (at the very top), highlight welcome
+                if (currentSectionId === '' && window.pageYOffset < 100) {
+                    navLinks.forEach(link => link.classList.remove('active'));
+                }
+
+                // Center the active link in the navbar
+                if (activeLink) {
+                    // Use timeout to debounce and avoid too many calculations
+                    clearTimeout(scrollTimeout);
+                    scrollTimeout = setTimeout(() => {
+                        centerActiveNavLink(activeLink);
+                    }, 100);
+                }
+            }
+
+            // Listen for scroll events
+            window.addEventListener('scroll', updateActiveNavLink);
+
+            // Initial call to set active link on page load
+            setTimeout(updateActiveNavLink, 100);
+        }
+
+        // Set up nav scroll indicators
+        function setupNavScrollIndicators() {
+            // Update indicators on scroll
+            navContainer.addEventListener('scroll', updateNavScrollIndicators);
+
+            // Scroll left when clicking left indicator
+            if (leftIndicator) {
+                leftIndicator.addEventListener('click', () => {
+                    navContainer.scrollBy({
+                        left: -200,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // Scroll right when clicking right indicator
+            if (rightIndicator) {
+                rightIndicator.addEventListener('click', () => {
+                    navContainer.scrollBy({
+                        left: 200,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // Show indicators on hover
+            navContainer.addEventListener('mouseenter', updateNavScrollIndicators);
+            navContainer.addEventListener('mouseleave', updateNavScrollIndicators);
+        }
+
+        // Update nav scroll indicators visibility
+        function updateNavScrollIndicators() {
+            if (!navContainer) return;
+            
+            const scrollLeft = navContainer.scrollLeft;
+            const scrollWidth = navContainer.scrollWidth;
+            const clientWidth = navContainer.clientWidth;
+
+            // Show/hide left indicator
+            if (leftIndicator) {
+                if (scrollLeft > 10) {
+                    leftIndicator.classList.add('visible');
+                } else {
+                    leftIndicator.classList.remove('visible');
+                }
+            }
+
+            // Show/hide right indicator
+            if (rightIndicator) {
+                if (scrollLeft < scrollWidth - clientWidth - 10) {
+                    rightIndicator.classList.add('visible');
+                } else {
+                    rightIndicator.classList.remove('visible');
+                }
+            }
+        }
+
+        // Set up footer language buttons
+        function setupFooterLanguageButtons() {
+            const langBtns = document.querySelectorAll('.lang-btn');
+
+            langBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const lang = this.getAttribute('data-lang');
+
+                    // Update button states
+                    langBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Only toggle if language is different from current
+                    if ((lang === 'en' && !isEnglish) || (lang === 'ar' && isEnglish)) {
+                        toggleLanguage();
+                    }
+                });
+            });
+
+            // Set initial active button based on current language
+            const initialActiveBtn = document.querySelector(`.lang-btn[data-lang="${isEnglish ? 'en' : 'ar'}"]`);
+            if (initialActiveBtn) {
+                langBtns.forEach(b => b.classList.remove('active'));
+                initialActiveBtn.classList.add('active');
+            }
+        }
+
+        // Toggle language function
+        function toggleLanguage() {
+            isEnglish = !isEnglish;
+
+            if (isEnglish) {
+                // Switch to English
+                langFlag.textContent = '🇺🇸';
+                langText.textContent = 'English';
+                document.body.dir = 'ltr';
+                searchInput.placeholder = searchInput.dataset.en;
+
+                // Update navigation links
+                navLinks.forEach(link => {
+                    link.textContent = link.getAttribute('data-en');
+                });
+
+                // Update section titles and descriptions
+                for (const key in englishText) {
+                    const element = document.getElementById(key);
+                    if (element) {
+                        element.textContent = englishText[key];
+                    }
+                }
+            } else {
+                // Switch to Arabic
+                langFlag.textContent = '🇸🇦';
+                langText.textContent = 'العربية';
+                document.body.dir = 'rtl';
+                searchInput.placeholder = searchInput.dataset.ar;
+
+                // Update navigation links
+                navLinks.forEach(link => {
+                    link.textContent = link.getAttribute('data-ar');
+                });
+
+                // Update section titles and descriptions
+                for (const key in arabicTranslations) {
+                    const element = document.getElementById(key);
+                    if (element) {
+                        element.textContent = arabicTranslations[key];
+                    }
+                }
+            }
+
+            // Re-render menu items with new language
+            renderAllMenuItems();
+
+            // Update footer language
+            updateFooterLanguage();
+
+            // Update footer button states
+            setupFooterLanguageButtons();
+
+            // Update indicators after language change
+            setTimeout(updateNavScrollIndicators, 100);
+        }
+
+        // Initialize the page
+        initPage();
+
+        // Event listeners
+        languageSwitch.addEventListener('click', toggleLanguage);
+
+        // Search functionality - filter sections based on search
+        searchInput.addEventListener('input', function () {
+            const searchTerm = this.value.toLowerCase();
+            const sections = document.querySelectorAll('.section');
+            let anySectionHasResults = false;
+
+            sections.forEach(section => {
+                const cards = section.querySelectorAll('.menu-card');
+                let sectionHasVisibleCards = false;
+
+                cards.forEach(card => {
+                    const name = card.querySelector('h3').textContent.toLowerCase();
+                    const description = card.querySelector('p').textContent.toLowerCase();
+
+                    if (searchTerm === '' || name.includes(searchTerm) || description.includes(searchTerm)) {
+                        card.style.display = 'block';
+                        sectionHasVisibleCards = true;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // Show/hide section based on whether it has visible cards
+                if (sectionHasVisibleCards || searchTerm === '') {
+                    section.style.display = 'block';
+                    anySectionHasResults = true;
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+
+            // Update active nav link after search/filter
+            setTimeout(() => {
+                const updateActiveNavLink = () => {
+                    const sections = document.querySelectorAll('.section');
+                    const navLinks = document.querySelectorAll('.nav-link');
+
+                    let currentSectionId = '';
+
+                    sections.forEach(section => {
+                        if (section.style.display !== 'none') {
+                            const sectionTop = section.offsetTop - 150;
+                            const sectionHeight = section.clientHeight;
+                            const scrollPosition = window.pageYOffset;
+
+                            if (scrollPosition >= sectionTop &&
+                                scrollPosition < sectionTop + sectionHeight) {
+                                currentSectionId = section.id;
+                            }
+                        }
+                    });
+
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+
+                        if (link.getAttribute('href') === `#${currentSectionId}`) {
+                            link.classList.add('active');
+                            centerActiveNavLink(link);
+                        }
+                    });
+                };
+
+                updateActiveNavLink();
+            }, 100);
+        });
+
+        // Smooth scroll to sections when nav links are clicked
+        navLinks.forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+
+                if (targetSection) {
+                    // Update active nav link
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Center this link in the navbar
+                    centerActiveNavLink(this);
+
+                    // Smooth scroll to section
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Clear search when clicking on logo
+        document.querySelector('.logo-container').addEventListener('click', function (e) {
+            e.preventDefault();
+            searchInput.value = '';
+
+            // Trigger input event to reset display
+            const event = new Event('input');
+            searchInput.dispatchEvent(event);
+
+            // Scroll to top
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+            // Reset active nav link
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            // Center first link
+            setTimeout(() => {
+                if (navLinks.length > 0) {
+                    centerActiveNavLink(navLinks[0]);
+                }
+            }, 100);
+        });
+
+        // Update indicators on window resize
+        window.addEventListener('resize', updateNavScrollIndicators);
+    </script>
+</body>
+
+</html>
